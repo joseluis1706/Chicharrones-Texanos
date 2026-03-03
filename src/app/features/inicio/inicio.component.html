@@ -1,0 +1,49 @@
+<!-- HERO / CARRUSEL -->
+<section class="hero">
+    <div class="carousel">
+        <div class="slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentIndex"
+            [style.backgroundImage]="'url(' + slide.img + ')'">
+            <div class="overlay"></div>
+
+            <div class="hero-content">
+                <h1>{{ slide.titulo }}</h1>
+                <p>{{ slide.descripcion }}</p>
+                <a routerLink="/productos" class="btn-slide btn btn-success">
+                    Ordenar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <button class="prev" (click)="prevSlide()">❮</button>
+    <button class="next" (click)="nextSlide()">❯</button>
+</section>
+
+
+<!-- SECCIÓN 3 CARDS -->
+<section class="destacados">
+    <h2>Lo Mejor de TEXANOS</h2>
+
+    <div class="cards-container">
+        <div class="card" *ngFor="let card of cards">
+            <img [src]="card.img" alt="">
+            <div class="card-body">
+                <h3>{{ card.titulo }}</h3>
+                <p>{{ card.descripcion }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- SECCIÓN RESEÑAS -->
+<section class="reseñas">
+    <h2>Lo que dicen nuestros clientes</h2>
+
+    <div class="reviews-container">
+        <div class="review" *ngFor="let review of reviews">
+            <p>"{{ review.comentario }}"</p>
+            <h4>- {{ review.nombre }}</h4>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,58 @@
+.contacto-section {
+    background: #d7e2ec;
+    border-radius: 20px;
+}
+
+.titulo {
+    font-weight: 700;
+    font-size: 32px;
+}
+
+.subtitulo {
+    color: #666;
+}
+
+.info-box {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.info-box h5 {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    /* background: #58d490; */
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #8bc9a0;
+    transform: scale(1.03);
+}
+
+.mapa iframe {
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}

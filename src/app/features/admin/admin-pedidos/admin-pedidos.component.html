@@ -1,0 +1,38 @@
+<h4 class="mb-3">Pedidos Pendientes</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Direccion</th>
+        </tr>
+    </thead>
+
+   <tbody>
+
+  <ng-container *ngFor="let pedido of pedidosPendientes">
+
+    <tr *ngFor="let det of pedido.detalles">
+
+      <td>{{pedido.nombreCliente}}</td>
+      <td>{{det.producto.nombre}}</td>
+      <td>{{det.cantidad}}</td>
+      <td>{{pedido.fecha | date}}</td>
+      <td>{{pedido.total | currency:'COP':'symbol':'1.0-0'}}</td>
+      <td>{{pedido.direccion}}</td>
+      <!-- <td>
+        <span class="badge bg-warning text-dark">
+          {{pedido.estado}}
+        </span>
+      </td> -->
+
+    </tr>
+
+  </ng-container>
+
+</tbody>
+</table>

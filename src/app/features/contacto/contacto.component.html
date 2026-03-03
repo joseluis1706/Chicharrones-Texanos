@@ -1,0 +1,67 @@
+<section class="contacto-section container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="titulo">Contáctanos</h2>
+        <p class="subtitulo">Estamos listos para atender tu pedido 🍔🔥</p>
+    </div>
+
+    <div class="row">
+
+        <!-- Información -->
+        <div class="col-md-5 mb-4">
+
+            <div class="info-box">
+                <h5><i class="bi bi-geo-alt-fill"></i> Dirección</h5>
+                <p>Monserrate, Colombia</p>
+
+                <h5><i class="bi bi-telephone-fill"></i> Teléfono</h5>
+                <p>+57 300 000 0000</p>
+
+                <h5><i class="bi bi-envelope-fill"></i> Email</h5>
+                <p>contacto&#64;texanos.com</p>
+
+                <h5><i class="bi bi-clock-fill"></i> Horario</h5>
+                <p>Lunes a Domingo - 4:00 PM a 11:00 PM</p>
+            </div>
+
+        </div>
+
+        <!-- Formulario -->
+        <div class="col-md-7">
+
+            <div class="form-box">
+            <form (ngSubmit)="enviarWhatsApp()">
+            
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Tu nombre" [(ngModel)]="nombre" name="nombre" required>
+                </div>
+            
+                <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Tu correo" [(ngModel)]="correo" name="correo" required>
+                </div>
+            
+                <div class="mb-3">
+                    <textarea class="form-control" rows="4" placeholder="Tu mensaje" [(ngModel)]="mensaje" name="mensaje" required>
+                </textarea>
+                </div>
+            
+                <button type="submit" class="btn btn-success w-100">
+                    Enviar por WhatsApp
+                </button>
+            
+            </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAPA -->
+    <div class="mapa mt-5">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!4v1771800268208!6m8!1m7!1sfCBcn_69zSJjB436d8qrtQ!2m2!1d10.25070889168008!2d-75.33983747668013!3f299.1930862298712!4f-1.0222922427475964!5f0.7820865974627469"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+</section>

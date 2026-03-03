@@ -1,0 +1,45 @@
+<div class="container mt-4">
+
+    <h2 class="mb-4">📊 Dashboard Texanos</h2>
+
+    <div class="row">
+
+        <!-- PRODUCTOS -->
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow p-3 text-center">
+        
+                <h5>📦 Total Productos</h5>
+                <h2>{{ totalProductos }}</h2>
+        
+                <button class="btn btn-primary mt-2" (click)="irProductos()">
+                    Administrar
+                </button>
+        
+            </div>
+        </div>
+        <!-- PEDIDOS -->
+        <div class="col-md-6 mb-3">
+            <div class="card shadow p-3 text-center bg-warning">
+        
+                <h5>🧾 Pendientes</h5>
+                <h2>{{ pendientes }}</h2>
+        
+                <button class="btn btn-dark mt-2" (click)="verPedidosPendientes()">
+                    Ver pedidos
+                </button>
+        
+            </div>
+        </div>
+
+        <!-- TOP VENTAS -->
+        <div class="col-12">
+            <div class="card shadow p-3 text-center">
+                <h5>🔥 Día con más ventas</h5>
+                <h3>{{ diaMasVentas }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+</div>

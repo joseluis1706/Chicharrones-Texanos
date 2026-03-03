@@ -1,0 +1,79 @@
+<section class="checkout-section py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- FORMULARIO -->
+            <div class="col-md-7">
+
+                <div class="checkout-card">
+
+                    <h3 class="mb-4">💳 Finalizar Pedido</h3>
+
+                    <form (ngSubmit)="confirmarPedido()">
+
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input class="form-control custom-input" [(ngModel)]="nombreCliente" name="nombre" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input class="form-control custom-input" [(ngModel)]="telefono" name="telefono" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input class="form-control custom-input" [(ngModel)]="direccion" name="direccion" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Método de Pago</label>
+                            <select class="form-control custom-input" [(ngModel)]="metodoPago" name="metodoPago"
+                                >
+                                <option value="EFECTIVO">Efectivo</option>
+                                <option value="TRANSFERENCIA">Transferencia</option>
+                            </select>
+                        </div>
+
+                        <div *ngIf="mensaje" class="alert mt-3"
+                            [ngClass]="mensaje.includes('éxito') ? 'alert-success' : 'alert-danger'">
+                            {{ mensaje }}
+                        </div>
+                        <button type="submit" [disabled]="!formularioValido()" class="btn-confirmar w-100">
+
+                            <span *ngIf="!cargando">Confirmar Pedido</span>
+
+                            <span *ngIf="cargando">
+                                <span class="spinner-border spinner-border-sm me-2"></span>
+                                Procesando...
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RESUMEN -->
+            <div class="col-md-5">
+
+                <div class="resumen-card">
+
+                    <h4 class="mb-3">🛒 Resumen</h4>
+
+                    <div *ngFor="let item of items" class="resumen-item">
+                        <span>{{ item.nombre }} x{{ item.cantidad }}</span>
+                        <span>
+                            {{ (item.precio * item.cantidad) | currency:'COP':'symbol':'1.0-0' }}
+                        </span>
+                    </div>
+                    <hr>
+                    <h5 class="total">
+                        Total:
+                        {{ subtotal | currency:'COP':'symbol':'1.0-0' }}
+                    </h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,48 @@
+<div *ngIf="loading" class="loader-container">
+    <div class="spinner-border text-danger" role="status"></div>
+    <p class="mt-3">Cargando productos...</p>
+</div>
+<section class="productos-section">
+
+    
+<div *ngIf="!loading">    
+
+    <div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let producto of productos">
+            <div class="card shadow">
+                <img [src]="'assets/img/' + producto.imagen" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p>{{ producto.descripcion }}</p>
+                    <h6 class="precio">{{ producto.precio | currency:'COP':'symbol':'1.0-0' }}</h6>
+
+                    <!-- Control de cantidad -->
+                    <div class="cantidad-wrapper">
+                    
+                        <button class="btn-qty btn-minus" (click)="disminuirCantidad(producto)">
+                            <i class="bi bi-dash"></i>
+                        </button>
+                    
+                        <span class="qty-number">
+                            {{ producto.cantidad }}
+                        </span>
+                    
+                        <button class="btn-qty btn-plus" (click)="aumentarCantidad(producto)">
+                            <i class="bi bi-plus"></i>
+                        </button>
+                    
+                    </div>
+
+                    <button class="btn-agregar w-100"
+                            (click)="agregarAlCarrito(producto)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div> 
+</div>
+
+</section>

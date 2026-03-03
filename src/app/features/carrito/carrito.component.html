@@ -1,0 +1,69 @@
+<section class="carrito-section py-5">
+
+    <div class="container">
+
+        <h2 class="titulo-carrito mb-4">🛒 Tu Carrito</h2>
+
+        <!-- Carrito vacío -->
+        <div *ngIf="obtenerItems().length === 0" class="carrito-vacio">
+            No hay productos en el carrito
+        </div>
+
+        <!-- Productos -->
+        <div *ngFor="let item of obtenerItems()" class="carrito-card">
+
+            <div class="carrito-info">
+                <h5>{{ item.nombre }}</h5>
+                <span class="precio-unitario">
+                    {{ item.precio | currency:'COP':'symbol':'1.0-0' }}
+                </span>
+            </div>
+
+            <!-- Control de cantidad -->
+            <div class="control-cantidad">
+
+                <button class="btn-qty minus" (click)="disminuir(item)">
+                    <i class="bi bi-dash"></i>
+                </button>
+
+                <span class="cantidad">
+                    {{ item.cantidad }}
+                </span>
+
+                <button class="btn-qty plus" (click)="aumentar(item)">
+                    <i class="bi bi-plus"></i>
+                </button>
+
+            </div>
+
+            <!-- Total -->
+            <div class="total-item">
+                {{ (item.precio * item.cantidad) | currency:'COP':'symbol':'1.0-0' }}
+            </div>
+
+            <!-- Eliminar -->
+            <button class="btn-eliminar" (click)="carritoService.eliminarProducto(item)">
+                ✖
+            </button>
+
+        </div>
+
+        <!-- Resumen -->
+        <div *ngIf="obtenerSubtotal() > 0" class="carrito-resumen">
+
+            <h3>
+                Total:
+                <span>
+                    {{ obtenerSubtotal() | currency:'COP':'symbol':'1.0-0' }}
+                </span>
+            </h3>
+
+            <button class="btn-pagar" routerLink="/checkout">
+                Finalizar Pedido
+            </button>
+
+        </div>
+
+    </div>
+
+</section>

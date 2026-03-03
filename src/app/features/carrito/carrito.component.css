@@ -1,0 +1,124 @@
+.carrito-section {
+    background: linear-gradient(135deg, #111, #1f1f1f);
+    color: white;
+    min-height: 100vh;
+}
+
+.titulo-carrito {
+    font-weight: 700;
+}
+
+.carrito-vacio {
+    background: #222;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* Card producto */
+.carrito-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    transition: 0.3s ease;
+}
+
+.carrito-card:hover {
+    transform: translateY(-5px);
+}
+
+.carrito-info h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.precio-unitario {
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Cantidad */
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-qty {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.minus {
+    background: #ffe5e5;
+    color: #e63946;
+}
+
+.plus {
+    background: #e0f7e9;
+    color: #2a9d8f;
+}
+
+.btn-qty:hover {
+    transform: scale(1.1);
+}
+
+.cantidad {
+    font-weight: 600;
+}
+
+/* Total por producto */
+.total-item {
+    font-weight: 700;
+    color: #ffb703;
+}
+
+/* Botón eliminar */
+.btn-eliminar {
+    background: transparent;
+    border: none;
+    color: #e63946;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Resumen */
+.carrito-resumen {
+    margin-top: 40px;
+    padding: 25px;
+    background: #000;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.carrito-resumen span {
+    color: #ffb703;
+}
+
+.btn-pagar {
+    margin-top: 15px;
+    padding: 12px 35px;
+    border-radius: 40px;
+    border: none;
+    background: #e0c070;
+    color: black;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-pagar:hover {
+    background: #f5b618;
+    transform: scale(1.05);
+}

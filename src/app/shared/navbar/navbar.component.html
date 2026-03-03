@@ -1,0 +1,16 @@
+<nav class="navbar">
+    <div class="logo"><a routerLink="/">Texas Gastro Bar </a> <img src="/assets/img/logo.jpg" alt=""></div>
+
+    <div class="links">
+        <a routerLink="/">Inicio</a>
+        <a routerLink="/productos">Productos</a>
+        <a routerLink="/contacto">Contacto</a>
+
+        <div class="cart-icon" routerLink="/carrito">
+            🛒
+            <span class="cart-badge" *ngIf="cantidad > 0">
+                {{ cantidad }}
+            </span>
+        </div>
+    </div>
+</nav>
