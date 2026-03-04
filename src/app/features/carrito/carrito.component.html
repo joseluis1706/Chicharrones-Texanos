@@ -16,6 +16,9 @@
                 <h5>{{ item.nombre }}</h5>
                 <span class="precio-unitario">
                     {{ item.precio | currency:'COP':'symbol':'1.0-0' }}
+                    <div class="carrito-info">
+                        {{ item.descripcion }}
+                    </div>
                 </span>
             </div>
 
@@ -38,8 +41,9 @@
 
             <!-- Total -->
             <div class="total-item">
-                {{ (item.precio * item.cantidad) | currency:'COP':'symbol':'1.0-0' }}
+                {{ (item.precio * item.cantidad) | currency:'COP':'symbol':'1.0-0' }} 
             </div>
+            
 
             <!-- Eliminar -->
             <button class="btn-eliminar" (click)="carritoService.eliminarProducto(item)">

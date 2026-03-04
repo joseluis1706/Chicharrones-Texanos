@@ -90,7 +90,7 @@ export class CheckoutComponent {
        // this.form.reset();
 
         const mensaje = this.generarMensajeWhatsApp(pedidoCreado);
-        const numero = "573001234567"; // tu numero real
+        const numero = "573013829578"; // tu numero real
 
         const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 

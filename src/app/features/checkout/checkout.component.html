@@ -63,9 +63,11 @@
 
                     <div *ngFor="let item of items" class="resumen-item">
                         <span>{{ item.nombre }} x{{ item.cantidad }}</span>
+                        <span>{{ item.descripcion }}</span>
                         <span>
-                            {{ (item.precio * item.cantidad) | currency:'COP':'symbol':'1.0-0' }}
+                            {{ (item.precio * item.cantidad) | currency:'COP':'symbol':'1.0-0' }}                           
                         </span>
+                        
                     </div>
                     <hr>
                     <h5 class="total">
