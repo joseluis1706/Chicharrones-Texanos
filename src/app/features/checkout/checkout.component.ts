@@ -108,13 +108,7 @@ export class CheckoutComponent {
 
         // 🔥 3. Mostrar mensaje
         this.mensaje = 'Pedido realizado con éxito 🎉';
-        this.cargando = false;
-
-        // 🔥 4. Redirigir (puedes cambiar la ruta si quieres)
-         /*  setInterval(() => {
-            this.router.navigate(['/']);
-          }, 3000); */         
-
+        this.cargando = false;    
       },
       error: () => {
         this.mensaje = 'Error al procesar el pedido';

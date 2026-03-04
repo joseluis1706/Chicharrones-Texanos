@@ -18,19 +18,6 @@ export class CarritoService {
             this.actualizarCantidad();
         }
     }
-   
-
-    /* agregarProducto(producto: any) {
-        const existe = this.items.find(p => p.id === producto.id);
-
-        if (existe) {
-            existe.cantidad++;
-        } else {
-            this.items.push({ ...producto, cantidad: 1 });
-        }
-
-        this.actualizarCantidad();
-    } */
 
     agregarProducto(producto: any) {
         const existe = this.items.find(p => p.id === producto.id);

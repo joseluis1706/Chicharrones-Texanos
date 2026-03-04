@@ -48,10 +48,6 @@ export class AdminDashboardComponent implements OnInit {
     this.pedidoService.getPedidosPendientes().subscribe(data => {
       this.pendientes = data.length;
     });
-
-    /* this.pedidoService.getPedidosEntregados().subscribe(data => {
-      this.entregados = data.length;
-    }); */
   }
 
   verPedidosPendientes() {
