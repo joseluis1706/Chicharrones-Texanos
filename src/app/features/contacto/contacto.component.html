@@ -8,9 +8,9 @@
     <div class="row">
 
         <!-- Información -->
-        <div class="col-md-5 mb-4">
+        <div class="col-md-6 ">
 
-            <div class="info-box">
+            <div class="info-box mb-4">
                 <h5><i class="bi bi-geo-alt-fill"></i> Dirección</h5>
                 <p>Calle 3ra Santa Lucía Arjona, Bolívar</p>
 
@@ -22,12 +22,22 @@
 
                 <h5><i class="bi bi-clock-fill"></i> Horario</h5>
                 <p>Lunes a Domingo desde las 7:30 AM </p>
+
+                <h4>Te Esperamos !!!! </h4>
             </div>
 
         </div>
 
+        <!-- MAPA -->
+        <div class="col-md-6 ">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!4v1771800268208!6m8!1m7!1sfCBcn_69zSJjB436d8qrtQ!2m2!1d10.25070889168008!2d-75.33983747668013!3f299.1930862298712!4f-1.0222922427475964!5f0.7820865974627469"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
         <!-- Formulario -->
-        <div class="col-md-7">
+        <div class="col-md-12">
 
             <div class="form-box">
             <form (ngSubmit)="enviarWhatsApp()">
@@ -54,14 +64,6 @@
 
         </div>
 
-    </div>
-
-    <!-- MAPA -->
-    <div class="mapa mt-5">
-        <iframe
-            src="https://www.google.com/maps/embed?pb=!4v1771800268208!6m8!1m7!1sfCBcn_69zSJjB436d8qrtQ!2m2!1d10.25070889168008!2d-75.33983747668013!3f299.1930862298712!4f-1.0222922427475964!5f0.7820865974627469"
-            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
 </section>

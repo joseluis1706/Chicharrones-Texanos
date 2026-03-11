@@ -24,6 +24,13 @@
     font-weight: 600;
 }
 
+.info-box h4 {
+    font-weight: 700;
+    font-size: 25px;
+    text-align: center;
+    color: #666;
+}
+
 .form-box {
     background: white;
     padding: 25px;
@@ -55,4 +62,8 @@
 .mapa iframe {
     border-radius: 20px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.info-box {
+    height: 98%;
 }
