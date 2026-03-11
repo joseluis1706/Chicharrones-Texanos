@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 export interface Producto {
     stock: number;
-    activo: unknown;
+    activo: any;
     id: number;
     nombre: string;
     precio: number;
@@ -18,11 +18,12 @@ export interface Producto {
 })
 export class ProductoService {
 
-    private apiUrl = 'http://localhost:8081/api/productos/Listar';
+    private apiUrl = 'assets/data/productos.json';
 
     constructor(private http: HttpClient) { }
 
     listar(): Observable<Producto[]> {
         return this.http.get<Producto[]>(this.apiUrl);
     }
+
 }

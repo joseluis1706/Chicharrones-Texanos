@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CarritoService } from '../../core/services/carrito.service';
-import { PedidoService } from '../../core/services/pedido.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-checkout',
@@ -24,10 +24,11 @@ export class CheckoutComponent {
   items: any[] = [];
   total: number = 0;
   subtotal: number = 0;
+  tipoMensaje: string | undefined;
+ 
 
   constructor(
     private carritoService: CarritoService,
-    private pedidoService: PedidoService,
     private router: Router
   ) { }
 
@@ -39,8 +40,8 @@ export class CheckoutComponent {
 
   // ✅ MÉTODO DE VALIDACIÓN (AQUÍ DENTRO DE LA CLASE)
   formularioValido(): boolean {
-    return (
-      this.nombreCliente.trim() !== '' &&
+    return (      
+      this.nombreCliente.trim() !== ''  &&
       this.telefono.trim() !== '' &&
       this.direccion.trim() !== '' &&
       this.carritoService.obtenerItems().length > 0 &&
@@ -48,90 +49,74 @@ export class CheckoutComponent {
     );
   }
 
-  confirmarPedido() {    
-
-    if (this.cargando) return; // 🔥 evita doble clic
+  confirmarPedido() {
 
     if (!this.formularioValido()) {
       this.mensaje = 'Completa todos los campos';
       return;
     }
 
-    this.cargando = true;
-    this.mensaje = '';
+    const items = this.carritoService.obtenerItems();
+    const total = this.carritoService.obtenerSubtotal();
 
-    const detalles = this.carritoService.obtenerItems().map(item => ({
-      producto: { id: item.id },
-      cantidad: item.cantidad,
-      precio: item.precio
-    }));
+    const mensaje = this.generarMensajeWhatsApp(items, total);
 
+    const numero = "573013829578";
 
-    const pedido = {
-      nombreCliente: this.nombreCliente,
-      telefono: this.telefono,
-      direccion: this.direccion,
-      metodoPago: this.metodoPago,
-      detalles: detalles
-    };
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 
-    this.pedidoService.crearPedido(pedido).subscribe({
-      next: (pedidoCreado) => {
+    window.open(url, '_blank');
 
-        // 1️⃣ Limpiar carrito
-        this.carritoService.limpiarCarrito();
+    // limpiar carrito
+    this.carritoService.limpiarCarrito();
 
-        // 2️⃣ Limpiar resumen local
-        this.items = [];
-        this.subtotal = 0;
-        this.total = 0;
+    // limpiar formulario
+    this.nombreCliente = '';
+    this.telefono = '';
+    this.direccion = '';
+    this.metodoPago = 'EFECTIVO';
 
-        // 3️⃣ Reset formulario
-       // this.form.reset();
+    this.items = [];
+    this.total = 0;
+    this.subtotal = 0;
 
-        const mensaje = this.generarMensajeWhatsApp(pedidoCreado);
-        const numero = "573013829578"; // tu numero real
+    // limpiar carrito
+    this.carritoService.limpiarCarrito();
 
-        const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
-
-        window.open(url, '_blank');
-
-        // 🔥 1. Limpiar carrito
-        this.carritoService.limpiarCarrito();
-
-        // 🔥 2. Limpiar campos del cliente
-        this.nombreCliente = '';
-        this.telefono = '';
-        this.direccion = '';
-        this.metodoPago = 'EFECTIVO';
-        this.cargando = false;
-
-        // 🔥 3. Mostrar mensaje
-        this.mensaje = 'Pedido realizado con éxito 🎉';
-        this.cargando = false;    
-      },
-      error: () => {
-        this.mensaje = 'Error al procesar el pedido';
-        this.cargando = false;
-      }
+    Swal.fire({
+      icon: 'success',
+      title: '¡Pedido enviado!',
+      html: 'Gracias por pedir en <b>Texanos Gastro Bar 🍟</b><br>Te contactaremos pronto.',
+      confirmButtonText: 'Volver al inicio',
+      confirmButtonColor: '#d4a017'
+    }).then(() => {
+      this.router.navigate(['/']);
     });
+
+    this.mensaje = "Pedido enviado con éxito 🎉";
   }
-  generarMensajeWhatsApp(pedido: any): string {
+
+
+  generarMensajeWhatsApp(items: any[], total: number): string {
 
     let mensaje = `🧾 *NUEVO PEDIDO*\n\n`;
-    mensaje += `📦 Pedido #: ${pedido.codigo}\n`;
-    mensaje += `👤 Cliente: ${pedido.nombreCliente}\n`;
-    mensaje += `📍 Dirección: ${pedido.direccion}\n`;
-    mensaje += `📞 Teléfono: ${pedido.telefono}\n\n`;
+
+    mensaje += `👤 Cliente: ${this.nombreCliente}\n`;
+    mensaje += `📞 Teléfono: ${this.telefono}\n`;
+    mensaje += `📍 Dirección: ${this.direccion}\n`;
+    mensaje += `💳 Pago: ${this.metodoPago}\n\n`;
 
     mensaje += `🛒 *Productos:*\n`;
 
-    pedido.detalles.forEach((item: any) => {
-      mensaje += `• ${item.producto.nombre} x${item.cantidad} - $${item.precio}\n`;
+    items.forEach(item => {
+      mensaje += `• ${item.nombre} x${item.cantidad} - $${item.precio * item.cantidad}\n`;
     });
 
-    mensaje += `\n💰 *Total:* $${pedido.total}\n`;
-    mensaje += `\n🚀 Pedido generado desde la web`;
+    mensaje += `\n💰 *Total:* $${total}\n`;
+
+    mensaje += `\n🚀 Pedido generado desde la web \n`;
+
+    mensaje += `\n🚀 Contacta al cliente ${ this.nombreCliente }  para confirmar el pedido, Gracias \n`;
 
     return mensaje;
   }

@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-4 mb-4" *ngFor="let producto of productos">
             <div class="card shadow">
-                <img [src]="'assets/img/' + producto.imagen" class="card-img-top">
+                <img [src]="'assets/img/' + producto.imagen" [alt]="producto.nombre" class="card-img-top">
                 <div class="card-body">
                     <h5 class="card-title">{{ producto.nombre }}</h5>
                     <p>{{ producto.descripcion }}</p>

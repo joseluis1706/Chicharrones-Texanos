@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../enviroments/environment.prod';
 
 export interface DetallePedido {
     producto: { id: number };
@@ -20,7 +21,8 @@ export interface Pedido {
 })
 export class PedidoService {
 
-    private apiUrl = 'http://localhost:8081/api/pedidos';
+    //private apiUrl = 'http://localhost:8081/api/pedidos';
+    private apiUrl = environment.apiUrl + '/pedidos';
 
     constructor(private http: HttpClient) { }
 
@@ -31,8 +33,4 @@ export class PedidoService {
     getPedidosPendientes() {
         return this.http.get<any[]>(`${this.apiUrl}/pendientes`);
     }
-
-   /*  completarPedido(id: number) {
-        return this.http.put(`${this.apiUrl}/completar/${id}`, {});
-    } */
 }

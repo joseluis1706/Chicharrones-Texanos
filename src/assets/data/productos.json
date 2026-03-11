@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "nombre": "Chicharrón Sencillo",
+        "precio": 8000,
+        "imagen": "producto3.jpg",
+        "descripcion": "Chicharron crujiente texanos"
+    },
+    {
+        "id": 2,
+        "nombre": "Chicharrón Completo",
+        "precio": 10000,
+        "imagen": "producto2.jpg",
+        "descripcion": "Chicharrón crujiente y dietetico"
+    },
+    {
+        "id": 3,
+        "nombre": "Butifarra",
+        "precio": 10000,
+        "imagen": "butifarras.jpg",
+        "descripcion": "Butifarra artesanal 13 und x 10.000 (Solo por pedido)"
+    },
+    {
+        "id": 4,
+        "nombre": "Chorizo Artesanal",
+        "precio": 10000,
+        "imagen": "chorizos.jpg",
+        "descripcion": "Butifarra artesanal 15 und x 10.000 (Solo por pedido)"
+    }
+]
